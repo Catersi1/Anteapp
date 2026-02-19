@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium dark theme — high-end field service "shiny" */
+:root {
+  --ante-bg: #020617;
+  --ante-bg-radial: radial-gradient(ellipse 120% 80% at 50% 0%, rgba(15, 23, 42, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 80% 50%, rgba(30, 41, 59, 0.15) 0%, transparent 50%);
+  --ante-card: #0b122a;
+  --ante-card-top: #0f172a;
+  --ante-card-border: rgba(30, 41, 59, 0.5);
+  --ante-primary: #22c55e;
+  --ante-primary-foreground: #ffffff;
+  --ante-glow: rgba(34, 197, 94, 0.2);
+  --ante-foreground: #f1f5f9;
+  --ante-muted: #94a3b8;
+  --ante-destructive: #dc2626;
+  --ante-radius-xl: 0.75rem;
+  --ante-radius-pill: 9999px;
+  --ante-shadow-glow: 0 0 0 1px rgba(34, 197, 94, 0.1), 0 4px 14px rgba(34, 197, 94, 0.15);
+  --ante-transition: 0.2s ease;
+}
+
+/* Subtle noise/grain overlay (web) — premium texture */
+@layer base {
+  html {
+    @apply antialiased;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  body {
+    background-color: var(--ante-bg);
+    background-image: var(--ante-bg-radial);
+    background-attachment: fixed;
+    color: var(--ante-foreground);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--ante-transition), color var(--ante-transition);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Premium card: gradient from slate-900 to slate-950, rounded-xl, border, inner shadow */
+@layer components {
+  .card-premium {
+    background: linear-gradient(180deg, var(--ante-card-top) 0%, var(--ante-card) 100%);
+    border: 1px solid var(--ante-card-border);
+    border-radius: var(--ante-radius-xl);
+    padding: 1rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: box-shadow var(--ante-transition), border-color var(--ante-transition);
+  }
+  .card-premium:hover {
+    box-shadow: var(--ante-shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    border-color: rgba(34, 197, 94, 0.25);
+  }
+  .card-premium-glow {
+    background: linear-gradient(180deg, var(--ante-card-top) 0%, var(--ante-card) 100%);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: var(--ante-radius-xl);
+    padding: 1rem;
+    box-shadow: var(--ante-shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  /* Primary button: pill-shaped, large touch target, emerald */
+  .btn-primary-premium {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    background-color: var(--ante-primary);
+    color: var(--ante-primary-foreground);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    border-radius: var(--ante-radius-pill);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px var(--ante-glow);
+    transition: transform var(--ante-transition), box-shadow var(--ante-transition), opacity var(--ante-transition);
+  }
+  .btn-primary-premium:hover {
+    box-shadow: 0 4px 14px var(--ante-glow);
+  }
+  .btn-primary-premium:active {
+    transform: scale(0.98);
+  }
+
+  /* Secondary / outline pill button */
+  .btn-secondary-premium {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    background: transparent;
+    color: var(--ante-foreground);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    border-radius: var(--ante-radius-pill);
+    border: 1.5px solid var(--ante-card-border);
+    cursor: pointer;
+    transition: border-color var(--ante-transition), background-color var(--ante-transition);
+  }
+  .btn-secondary-premium:hover {
+    border-color: var(--ante-muted);
+    background: rgba(30, 41, 59, 0.3);
+  }
+
+  /* Typography: high contrast, breathing room */
+  .text-premium-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--ante-foreground);
+    letter-spacing: -0.01em;
+  }
+  .text-premium-body {
+    font-size: 1rem;
+    color: var(--ante-foreground);
+    line-height: 1.5;
+  }
+  .text-premium-muted {
+    font-size: 0.875rem;
+    color: var(--ante-muted);
+  }
+}
+
+/* Smooth transitions for theme-aware elements */
+@layer utilities {
+  .transition-premium {
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+}
